@@ -19,12 +19,24 @@ cp -R "${ROOT}/dist/." "${WWW}/"
 echo "==> Cross-compiling Windows x64 launcher"
 rm -rf "${BUILD_DIR}"
 mkdir -p "${BUILD_DIR}"
+echo "==> Generating Windows icon resources"
+(
+    cd "${ROOT}/packaging/windows"
+    go run github.com/tc-hib/go-winres@v0.3.3 simply \
+        --arch amd64 \
+        --icon AppIcon.ico \
+        --file-description "PaperSplit - A3 to A4 PDF splitter" \
+        --product-version "${VERSION}" \
+        --file-version "${VERSION}" \
+        --manifest gui
+)
 (
     cd "${ROOT}/packaging/windows"
     CGO_ENABLED=0 GOOS=windows GOARCH=amd64 \
         go build -trimpath -ldflags "-s -w -H windowsgui" \
         -o "${BUILD_DIR}/PaperSplit.exe" .
 )
+rm -f "${ROOT}/packaging/windows"/rsrc_windows_*.syso
 
 echo "==> Packaging"
 rm -rf "${STAGE}"
