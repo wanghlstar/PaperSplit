@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-const version = "1.1.0"
+const version = "1.1.1"
 
 func main() {
 	root := flag.String("root", "www", "directory containing the built web app")

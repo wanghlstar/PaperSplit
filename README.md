@@ -167,6 +167,9 @@ MIT License
 
 ## 📅 Changelog / 更新日志
 
+### 2026-12-19 (PaperSplit 1.1.1)
+- **Windows Icon**: Embedded an application icon and version resources into the Windows x64 executable. 为 Windows x64 可执行文件嵌入应用图标与版本资源。
+
 ### 2026-11-27 (PaperSplit 1.1.0)
 - **Page Tools**: Added page selection, rotation, and flipping controls. 新增页面选择、旋转和翻转功能。
 - **Desktop & NAS Packages**: Added offline installers for macOS (Apple Silicon / Intel), Windows x64, and fnOS. 新增 macOS（Apple 芯片 / Intel）、Windows x64 与飞牛 fnOS 离线安装包。
